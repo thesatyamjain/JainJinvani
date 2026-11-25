@@ -17,7 +17,6 @@ import {
   Compass,
   CheckCircle2,
 } from 'lucide-react';
-import { TraditionSwitcher } from '../components/features/TraditionSwitcher';
 import { useTradition } from '../hooks/useTradition';
 
 interface LibraryMenuProps {
@@ -306,25 +305,18 @@ export const LibraryMenu = ({ onNavigate }: LibraryMenuProps) => {
         </div>
 
         <div className="relative z-10 w-full">
-          <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5 sm:mb-3">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/25 border border-amber-400/40 text-amber-200 text-[10px] sm:text-xs backdrop-blur-md font-semibold">
-              <Scroll className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-amber-300" />
-              <span className="uppercase tracking-[0.16em] sm:tracking-[0.2em] font-cinzel font-bold">
-                {tradition === 'digambar'
-                  ? 'Digambar Jain Mahagranthalaya'
-                  : tradition === 'shwetambar'
-                  ? 'Shwetambar Agam Granthalaya'
-                  : 'Digambar & Shwetambar Granthalaya'}
-              </span>
-            </div>
-            <TraditionSwitcher compact />
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/25 border border-amber-400/40 text-amber-200 text-[10px] sm:text-xs mb-1.5 sm:mb-3 backdrop-blur-md font-semibold">
+            <Scroll className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-amber-300" />
+            <span className="uppercase tracking-[0.16em] sm:tracking-[0.2em] font-cinzel font-bold">
+              {tradition === 'shwetambar'
+                ? 'Shwetambar Agam Granthalaya'
+                : 'Digambar Jain Mahagranthalaya'}
+            </span>
           </div>
           <h1 className="text-xl sm:text-3xl md:text-5xl lg:text-6xl font-notoserif font-bold text-white mb-1 sm:mb-2 leading-tight">
-            {tradition === 'digambar'
-              ? 'दिगम्बर जिनवाणी महा-ग्रंथालय'
-              : tradition === 'shwetambar'
+            {tradition === 'shwetambar'
               ? 'श्वेताम्बर आगम महा-ग्रंथालय'
-              : 'जिनवाणी एवं आगम महा-ग्रंथालय'}
+              : 'दिगम्बर जिनवाणी महा-ग्रंथालय'}
           </h1>
           <p className="text-slate-100 max-w-2xl font-gotu text-xs sm:text-sm md:text-base leading-relaxed mb-2.5 sm:mb-4 hidden sm:block">
             {tradition === 'shwetambar'
@@ -337,7 +329,7 @@ export const LibraryMenu = ({ onNavigate }: LibraryMenuProps) => {
             <span className="library-header-stat-pill bg-white/15 px-2.5 py-1 rounded-lg border border-white/20 text-stone-900 dark:text-amber-200">४२+ मूल शास्त्र</span>
             <span className="library-header-stat-pill bg-white/15 px-2.5 py-1 rounded-lg border border-white/20 text-stone-900 dark:text-amber-200">प्रामाणिक ई-बुक्स</span>
             <span className="library-header-stat-pill hidden sm:inline-block bg-white/15 px-2.5 py-1 rounded-lg border border-white/20 text-stone-900 dark:text-amber-200">
-              {tradition === 'digambar' ? 'दिगम्बर आम्नाय' : tradition === 'shwetambar' ? 'श्वेताम्बर आगम' : 'दिगम्बर व श्वेताम्बर'}
+              {tradition === 'shwetambar' ? '१००% श्वेताम्बर आगम' : '१००% दिगम्बर आम्नाय'}
             </span>
           </div>
         </div>

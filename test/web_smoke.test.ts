@@ -74,5 +74,4 @@ test('Tradition Filter: resolves Digambar, Shwetambar, and common items accurate
   assert.equal(matchesTradition(shwetambarItem, 'digambar'), false);
   assert.equal(matchesTradition(commonItem, 'digambar'), true);
   assert.equal(matchesTradition(commonItem, 'shwetambar'), true);
-  assert.equal(matchesTradition(shwetambarItem, 'all'), true);
 });

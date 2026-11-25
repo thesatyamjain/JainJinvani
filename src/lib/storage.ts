@@ -75,7 +75,7 @@ export const getSettings = (): UserSettings => {
                     ? parsed.manuscriptShade
                     : 'tadpatra',
                 dockTheme: (parsed.dockTheme === 'classic' || parsed.dockTheme === 'crystal' || parsed.dockTheme === 'gilded' || parsed.dockTheme === 'frosted') ? parsed.dockTheme : 'frosted',
-                tradition: (parsed.tradition === 'digambar' || parsed.tradition === 'shwetambar' || parsed.tradition === 'all') ? parsed.tradition : 'all',
+                tradition: parsed.tradition === 'shwetambar' ? 'shwetambar' : 'digambar',
                 hapticFeedback: parsed.hapticFeedback !== undefined ? Boolean(parsed.hapticFeedback) : true,
                 showTithiTimings: parsed.showTithiTimings !== undefined ? Boolean(parsed.showTithiTimings) : true,
                 sunsetReminder: Boolean(parsed.sunsetReminder),
@@ -90,7 +90,7 @@ export const getSettings = (): UserSettings => {
         backgroundTheme: 'manuscript',
         manuscriptShade: 'tadpatra',
         dockTheme: 'frosted',
-        tradition: 'all',
+        tradition: 'digambar',
         hapticFeedback: true,
         showTithiTimings: true,
         sunsetReminder: false,
@@ -125,9 +125,8 @@ export const resolveItemTradition = (item: {
 
 export const matchesTradition = (
     item: Parameters<typeof resolveItemTradition>[0],
-    selected: JainTradition = 'all'
+    selected: JainTradition = 'digambar'
 ): boolean => {
-    if (selected === 'all') return true;
     const resolved = resolveItemTradition(item);
     if (resolved === 'common') return true;
     return resolved === selected;

@@ -4,12 +4,12 @@ import type { JainTradition, UserSettings } from '../types';
 import { triggerHaptic } from '../utils/pwaManager';
 
 /**
- * Shared reactive hook to read & switch the active Jain tradition ('all' | 'digambar' | 'shwetambar').
+ * Shared reactive hook to read & switch the active Jain tradition ('digambar' | 'shwetambar').
  * Syncs automatically across all mounted pages and components via 'jain_settings_updated'.
  */
 export function useTradition() {
   const [tradition, setTraditionState] = useState<JainTradition>(
-    () => getSettings().tradition || 'all'
+    () => getSettings().tradition || 'digambar'
   );
 
   useEffect(() => {
@@ -18,12 +18,12 @@ export function useTradition() {
       if (detail?.tradition) {
         setTraditionState(detail.tradition);
       } else {
-        setTraditionState(getSettings().tradition || 'all');
+        setTraditionState(getSettings().tradition || 'digambar');
       }
     };
     const onStorage = (e: StorageEvent) => {
       if (e.key === 'jain_settings') {
-        setTraditionState(getSettings().tradition || 'all');
+        setTraditionState(getSettings().tradition || 'digambar');
       }
     };
     window.addEventListener('jain_settings_updated', onSettingsUpdated);

@@ -8,9 +8,8 @@ interface TraditionSwitcherProps {
 }
 
 const OPTIONS: { id: JainTradition; label: string; shortLabel: string }[] = [
-  { id: 'all', label: 'सभी (दोनों)', shortLabel: 'दोनों' },
-  { id: 'digambar', label: 'दिगंबर', shortLabel: 'दिगंबर' },
-  { id: 'shwetambar', label: 'श्वेतांबर', shortLabel: 'श्वेतांबर' },
+  { id: 'digambar', label: 'दिगंबर (Digambar)', shortLabel: 'दिगंबर' },
+  { id: 'shwetambar', label: 'श्वेतांबर (Shwetambar)', shortLabel: 'श्वेतांबर' },
 ];
 
 export const TraditionSwitcher: React.FC<TraditionSwitcherProps> = ({

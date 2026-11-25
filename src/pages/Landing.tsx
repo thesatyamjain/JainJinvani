@@ -36,7 +36,6 @@ import upiQrCode from '../assets/upi_qr_code_satyam5246.png';
 import appLogo from '../assets/logo.webp';
 import { FeedbackModal } from '../components/features/FeedbackModal';
 import { DailyQuoteCard } from '../components/features/DailyQuoteCard';
-import { TraditionSwitcher } from '../components/features/TraditionSwitcher';
 import { useTradition } from '../hooks/useTradition';
 import { preloadContent } from '../lib/bridge';
 
@@ -400,24 +399,17 @@ export const Landing = ({ onNavigate }: LandingProps) => {
           </motion.div>
         )}
 
-        {/* Header Title Row: "जैन जिनवाणी" (left) + Tradition Switcher & Subtitle */}
-        <div className="w-full flex flex-col gap-3 mb-5 sm:mb-6">
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-6">
-            <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6">
-              <h1 className="hero-title text-3xl sm:text-4xl md:text-5xl font-notoserif font-bold text-[#1C1917] dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-b dark:from-amber-50 dark:via-amber-100 dark:to-amber-300 leading-tight tracking-tight dark:drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)] select-none shrink-0">
-                जैन जिनवाणी
-              </h1>
-              <div className="hero-subtitle-container sm:border-l sm:border-amber-600/40 dark:sm:border-amber-400/30 sm:pl-4 max-w-xl">
-                <p className="hero-subtitle text-xs sm:text-sm text-[#292524] dark:text-slate-100 leading-relaxed font-gotu font-medium">
-                  {tradition === 'digambar'
-                    ? 'चारों अनुयोग, प्राचीन शास्त्र, नित्य साधना, आलोचना पाठ, मुनि चर्या एवं तीर्थ क्षेत्रों का संपूर्ण दिगम्बर डिजिटल ज्ञानकोश।'
-                    : tradition === 'shwetambar'
-                    ? 'आगम सूत्र, कल्पसूत्र, नव स्मरण, स्नात्र पूजा, प्रतिक्रमण, पच्चक्खाण एवं तीर्थों का संपूर्ण श्वेताम्बर डिजिटल ज्ञानकोश।'
-                    : 'दिगम्बर व श्वेताम्बर परंपरा के आगम, चारों अनुयोग, स्तोत्र, नित्य साधना, प्रतिक्रमण एवं तीर्थ क्षेत्रों का संपूर्ण डिजिटल ज्ञानकोश।'}
-                </p>
-              </div>
-            </div>
-            <TraditionSwitcher className="self-start sm:self-center shrink-0" />
+        {/* Header Title Row: "जैन जिनवाणी" (left) + Subtitle (right side) */}
+        <div className="w-full flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6 mb-5 sm:mb-6">
+          <h1 className="hero-title text-3xl sm:text-4xl md:text-5xl font-notoserif font-bold text-[#1C1917] dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-b dark:from-amber-50 dark:via-amber-100 dark:to-amber-300 leading-tight tracking-tight dark:drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)] select-none shrink-0">
+            जैन जिनवाणी
+          </h1>
+          <div className="hero-subtitle-container sm:border-l sm:border-amber-600/40 dark:sm:border-amber-400/30 sm:pl-4 max-w-xl">
+            <p className="hero-subtitle text-xs sm:text-sm text-[#292524] dark:text-slate-100 leading-relaxed font-gotu font-medium">
+              {tradition === 'shwetambar'
+                ? 'आगम सूत्र, कल्पसूत्र, नव स्मरण, स्नात्र पूजा, प्रतिक्रमण, पच्चक्खाण एवं तीर्थों का संपूर्ण श्वेताम्बर डिजिटल ज्ञानकोश।'
+                : 'चारों अनुयोग, प्राचीन शास्त्र, नित्य साधना, प्रतिक्रमण, मुनि चर्या एवं तीर्थ क्षेत्रों का संपूर्ण दिगम्बर डिजिटल ज्ञानकोश।'}
+            </p>
           </div>
         </div>
 

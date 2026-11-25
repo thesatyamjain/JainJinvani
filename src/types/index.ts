@@ -12,7 +12,7 @@ export interface ReadingProgress {
 }
 
 export type ManuscriptShade = 'tadpatra' | 'bhojpatra' | 'swarna' | 'puratan' | 'tamrapatra' | 'khadi';
-export type JainTradition = 'all' | 'digambar' | 'shwetambar';
+export type JainTradition = 'digambar' | 'shwetambar';
 
 export interface UserSettings {
     fontSize: 'small' | 'medium' | 'large' | 'xl';
