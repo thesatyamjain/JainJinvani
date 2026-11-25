@@ -223,7 +223,9 @@ export function updateCategorySeo(categoryId: string, categoryTitle?: string) {
   if (typeof document === 'undefined') return;
 
   const catName = categoryTitle || categoryId;
-  const pageTitle = `${catName} संग्रह | ${SITE_NAME}`;
+  const pageTitle = catName.endsWith('संग्रह')
+    ? `${catName} | ${SITE_NAME}`
+    : `${catName} संग्रह | ${SITE_NAME}`;
   const canonicalUrl = `${BASE_URL}/category?id=${encodeURIComponent(categoryId)}`;
   const description = `जैन धर्म के समस्त ${catName} का प्रामाणिक, क्रमबद्ध एवं डिजिटल संग्रह अर्थ सहित।`;
   const ogImage = resolveOgImage(categoryId, categoryId);

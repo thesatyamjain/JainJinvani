@@ -177,6 +177,7 @@ export const SamayikPage = ({ onBack }: SamayikPageProps) => {
                   onClick={resetTimer}
                   className="samayik-control-btn w-13 h-13 rounded-2xl bg-slate-900/90 hover:bg-slate-800 border border-white/20 hover:border-amber-400/40 text-slate-200 hover:text-white flex items-center justify-center transition-colors cursor-pointer shadow-md"
                   title="पुनः सेट करें (Reset 48 min)"
+                  aria-label="पुनः सेट करें (Reset 48 min)"
                 >
                   <RotateCcw className="w-5 h-5 text-slate-200" />
                 </motion.button>

@@ -159,6 +159,7 @@ export const PujaPage = ({ onBack }: PujaPageProps) => {
           onClick={onBack}
           className="w-12 h-12 rounded-2xl bg-white/5 hover:bg-amber-500/20 border border-white/10 hover:border-amber-500/40 transition-colors flex items-center justify-center group mb-6 cursor-pointer shadow-md"
           title="वापस जाएं"
+          aria-label="वापस जाएं"
         >
           <ChevronLeft className="w-6 h-6 text-slate-300 group-hover:text-amber-200" />
         </motion.button>
@@ -168,7 +169,7 @@ export const PujaPage = ({ onBack }: PujaPageProps) => {
           animate={{ opacity: 1, y: 0 }}
           className="text-center mb-8"
         >
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/20 border border-orange-400/30 text-orange-200 text-xs mb-3">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/15 dark:bg-orange-500/20 border border-orange-600/35 dark:border-orange-400/30 text-orange-900 dark:text-orange-200 text-xs mb-3">
             <Flame className="w-3 h-3" />
             <span className="uppercase tracking-widest text-sm font-bold font-cinzel">Rituals</span>
           </div>

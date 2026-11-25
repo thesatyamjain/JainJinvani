@@ -201,8 +201,9 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onNavigate, onBack }
           whileTap={{ scale: 0.92 }}
           whileHover={{ scale: 1.05 }}
           onClick={handleResetDefaults}
-          className="settings-reset-all-btn px-3 py-2 rounded-xl bg-[#ECE5D5]/80 dark:bg-white/10 border border-[#B8860B]/30 dark:border-white/15 hover:bg-amber-500/20 dark:hover:bg-white/20 text-stone-900 dark:text-slate-200 text-xs font-gotu font-bold flex items-center gap-1.5 transition-colors cursor-pointer shrink-0 shadow-xs"
+          className="settings-reset-all-btn px-3 py-2 min-h-[36px] rounded-xl bg-[#ECE5D5]/80 dark:bg-white/10 border border-[#B8860B]/30 dark:border-white/15 hover:bg-amber-500/20 dark:hover:bg-white/20 text-stone-900 dark:text-slate-200 text-xs font-gotu font-bold flex items-center gap-1.5 transition-colors cursor-pointer shrink-0 shadow-xs"
           title="डिफ़ॉल्ट सेटिंग्स पुनः स्थापित करें"
+          aria-label="डिफ़ॉल्ट सेटिंग्स पुनः स्थापित करें"
         >
           <RotateCcw className="w-3.5 h-3.5 text-stone-800 dark:text-slate-300" />
           <span className="hidden sm:inline">डिफ़ॉल्ट</span>

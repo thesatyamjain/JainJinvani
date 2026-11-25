@@ -191,7 +191,7 @@ export const Panchang = ({ onBack }: PanchangProps) => {
   }, [selectedPachchakkhan]);
 
   return (
-    <div className="panchang-page-container w-full max-w-7xl mx-auto pt-6 sm:pt-10 md:pt-14 page-bottom-clearance px-3.5 sm:px-6 md:px-8 flex flex-col h-full overflow-x-hidden">
+    <div className="panchang-page-container w-full max-w-7xl mx-auto pt-6 sm:pt-10 md:pt-14 page-bottom-clearance px-3.5 sm:px-6 md:px-8 flex flex-col min-h-full overflow-x-hidden">
       {/* Top Header Bar */}
       <motion.div
         initial={{ opacity: 0, y: -15 }}
@@ -358,7 +358,7 @@ export const Panchang = ({ onBack }: PanchangProps) => {
                 whileHover={{ scale: 1.03 }}
                 transition={{ type: 'spring', stiffness: 500, damping: 25 }}
                 onClick={() => setFilterType('all')}
-                className={`panchang-filter-chip ${filterType === 'all' ? 'panchang-filter-chip-active' : ''} px-2.5 sm:px-3 py-1 rounded-xl text-xs font-gotu cursor-pointer border transition-[background-color,border-color,color] ${
+                className={`panchang-filter-chip ${filterType === 'all' ? 'panchang-filter-chip-active' : ''} px-2.5 sm:px-3 py-1.5 min-h-[36px] rounded-xl text-xs font-gotu cursor-pointer border transition-[background-color,border-color,color] ${
                   filterType === 'all'
                     ? 'bg-amber-500/25 text-stone-950 dark:text-amber-200 border-amber-500/60 font-bold'
                     : 'bg-stone-200/80 dark:bg-white/5 text-stone-800 dark:text-slate-300 border-stone-300 dark:border-white/10 hover:text-stone-950 dark:hover:text-white font-semibold'
@@ -371,7 +371,7 @@ export const Panchang = ({ onBack }: PanchangProps) => {
                 whileHover={{ scale: 1.03 }}
                 transition={{ type: 'spring', stiffness: 500, damping: 25 }}
                 onClick={() => setFilterType('parva')}
-                className={`panchang-filter-chip ${filterType === 'parva' ? 'panchang-filter-chip-active' : ''} px-2.5 sm:px-3 py-1 rounded-xl text-xs font-gotu cursor-pointer border flex items-center gap-1 transition-[background-color,border-color,color] ${
+                className={`panchang-filter-chip ${filterType === 'parva' ? 'panchang-filter-chip-active' : ''} px-2.5 sm:px-3 py-1.5 min-h-[36px] rounded-xl text-xs font-gotu cursor-pointer border flex items-center gap-1 transition-[background-color,border-color,color] ${
                   filterType === 'parva'
                     ? 'bg-amber-500/25 text-stone-950 dark:text-amber-200 border-amber-500/60 font-bold'
                     : 'bg-stone-200/80 dark:bg-white/5 text-stone-800 dark:text-slate-300 border-stone-300 dark:border-white/10 hover:text-stone-950 dark:hover:text-white font-semibold'
@@ -385,7 +385,7 @@ export const Panchang = ({ onBack }: PanchangProps) => {
                 whileHover={{ scale: 1.03 }}
                 transition={{ type: 'spring', stiffness: 500, damping: 25 }}
                 onClick={() => setFilterType('mahapara')}
-                className={`panchang-filter-chip ${filterType === 'mahapara' ? 'panchang-filter-chip-active' : ''} px-2.5 sm:px-3 py-1 rounded-xl text-xs font-gotu cursor-pointer border flex items-center gap-1 transition-[background-color,border-color,color] ${
+                className={`panchang-filter-chip ${filterType === 'mahapara' ? 'panchang-filter-chip-active' : ''} px-2.5 sm:px-3 py-1.5 min-h-[36px] rounded-xl text-xs font-gotu cursor-pointer border flex items-center gap-1 transition-[background-color,border-color,color] ${
                   filterType === 'mahapara'
                     ? 'bg-amber-500/25 text-stone-950 dark:text-amber-200 border-amber-500/60 font-bold'
                     : 'bg-stone-200/80 dark:bg-white/5 text-stone-800 dark:text-slate-300 border-stone-300 dark:border-white/10 hover:text-stone-950 dark:hover:text-white font-semibold'
@@ -399,7 +399,7 @@ export const Panchang = ({ onBack }: PanchangProps) => {
                 whileHover={{ scale: 1.03 }}
                 transition={{ type: 'spring', stiffness: 500, damping: 25 }}
                 onClick={() => setFilterType('kalyanak')}
-                className={`panchang-filter-chip ${filterType === 'kalyanak' ? 'panchang-filter-chip-active' : ''} px-2.5 sm:px-3 py-1 rounded-xl text-xs font-gotu cursor-pointer border flex items-center gap-1 transition-[background-color,border-color,color] ${
+                className={`panchang-filter-chip ${filterType === 'kalyanak' ? 'panchang-filter-chip-active' : ''} px-2.5 sm:px-3 py-1.5 min-h-[36px] rounded-xl text-xs font-gotu cursor-pointer border flex items-center gap-1 transition-[background-color,border-color,color] ${
                   filterType === 'kalyanak'
                     ? 'bg-amber-500/25 text-stone-950 dark:text-amber-200 border-amber-500/60 font-bold'
                     : 'bg-stone-200/80 dark:bg-white/5 text-stone-800 dark:text-slate-300 border-stone-300 dark:border-white/10 hover:text-stone-950 dark:hover:text-white font-semibold'
@@ -413,7 +413,7 @@ export const Panchang = ({ onBack }: PanchangProps) => {
                 whileHover={{ scale: 1.03 }}
                 transition={{ type: 'spring', stiffness: 500, damping: 25 }}
                 onClick={() => setFilterType('vrata')}
-                className={`panchang-filter-chip ${filterType === 'vrata' ? 'panchang-filter-chip-active' : ''} px-2.5 sm:px-3 py-1 rounded-xl text-xs font-gotu cursor-pointer border flex items-center gap-1 transition-[background-color,border-color,color] ${
+                className={`panchang-filter-chip ${filterType === 'vrata' ? 'panchang-filter-chip-active' : ''} px-2.5 sm:px-3 py-1.5 min-h-[36px] rounded-xl text-xs font-gotu cursor-pointer border flex items-center gap-1 transition-[background-color,border-color,color] ${
                   filterType === 'vrata'
                     ? 'bg-amber-500/25 text-stone-950 dark:text-amber-200 border-amber-500/60 font-bold'
                     : 'bg-stone-200/80 dark:bg-white/5 text-stone-800 dark:text-slate-300 border-stone-300 dark:border-white/10 hover:text-stone-950 dark:hover:text-white font-semibold'

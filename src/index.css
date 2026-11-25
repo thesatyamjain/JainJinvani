@@ -427,11 +427,11 @@ body.has-modal-open [data-scroll-scrubber] {
 
 /* Generous page bottom clearance ensuring content never hides behind the floating Dock */
 .page-bottom-clearance {
-  padding-bottom: calc(8.5rem + env(safe-area-inset-bottom, 0px));
+  padding-bottom: calc(9.5rem + env(safe-area-inset-bottom, 0px));
 }
 @media (min-width: 640px) {
   .page-bottom-clearance {
-    padding-bottom: calc(9.5rem + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(10rem + env(safe-area-inset-bottom, 0px));
   }
 }
 @media (min-width: 768px) {

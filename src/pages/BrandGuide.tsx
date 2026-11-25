@@ -41,7 +41,8 @@ export const BrandGuide = ({ onBack }: BrandGuideProps) => {
       >
         <button
           onClick={onBack}
-          className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors backdrop-blur-md"
+          aria-label="वापस जाएं"
+          className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors backdrop-blur-md cursor-pointer"
         >
           <ChevronLeft className="w-6 h-6 text-white" />
         </button>

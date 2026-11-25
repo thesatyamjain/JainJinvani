@@ -403,7 +403,7 @@ export default function App() {
           {activePage === "category" && (
             <PageTransition pageKey="category">
               <CategoryListing
-                categoryId={pageParams?.id}
+                categoryId={pageParams?.id || pageParams?.cat}
                 initialSubCategory={pageParams?.subCategory}
                 onNavigate={handleNavigate}
                 onBack={() => handleBack(pageParams?.source || "sadhana")}

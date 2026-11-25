@@ -20,6 +20,8 @@ export const PAGE_ALIASES: Record<string, string> = {
   'video': 'launch-video',
   'setting': 'settings',
   'preferences': 'settings',
+  'jap-mala': 'jap',
+  'niyama': 'niyam',
 };
 
 export interface ParsedRoute {
