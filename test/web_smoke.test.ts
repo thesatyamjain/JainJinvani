@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { parseHash, buildPath, buildHash, VALID_PAGES, PAGE_ALIASES } from '../src/utils/urlHelper.ts';
 import { repairDevanagariUnicode } from '../src/utils/unicodeFixer.ts';
 import { sanitizeHtml } from '../src/utils/sanitizeHtml.ts';
+import { resolveItemTradition, matchesTradition } from '../src/lib/storage.ts';
 
 test('URL Router: parseHash defaults to landing', () => {
   assert.deepEqual(parseHash(''), { page: 'landing', params: null });
@@ -56,4 +57,22 @@ test('Sanitizer: safely guards execution outside DOM', () => {
   // In server/node context without DOMParser, returns empty string safely
   const dirty = '<script>alert("xss")</script>';
   assert.equal(sanitizeHtml(dirty), '');
+});
+
+test('Tradition Filter: resolves Digambar, Shwetambar, and common items accurately', () => {
+  const digambarItem = { id: 'chhah-dhala', title: 'छह ढाला', category: 'granthas' };
+  const shwetambarItem = { id: 'kalpa-sutra', title: 'श्री कल्पसूत्र', category: 'granthas', tradition: 'shwetambar' as const };
+  const commonItem = { id: 'bhaktamar-stotra', title: 'भक्तामर स्तोत्र', category: 'stotra', tradition: 'common' as const };
+
+  assert.equal(resolveItemTradition(digambarItem), 'digambar');
+  assert.equal(resolveItemTradition(shwetambarItem), 'shwetambar');
+  assert.equal(resolveItemTradition(commonItem), 'common');
+
+  assert.equal(matchesTradition(digambarItem, 'digambar'), true);
+  assert.equal(matchesTradition(digambarItem, 'shwetambar'), false);
+  assert.equal(matchesTradition(shwetambarItem, 'shwetambar'), true);
+  assert.equal(matchesTradition(shwetambarItem, 'digambar'), false);
+  assert.equal(matchesTradition(commonItem, 'digambar'), true);
+  assert.equal(matchesTradition(commonItem, 'shwetambar'), true);
+  assert.equal(matchesTradition(shwetambarItem, 'all'), true);
 });

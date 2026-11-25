@@ -33,6 +33,7 @@ import {
   type UserSettings,
   useModalBackHandler,
 } from '../lib';
+import { TraditionSwitcher } from '../components/features/TraditionSwitcher';
 import {
   triggerHaptic,
   checkStorageEstimate,
@@ -211,6 +212,32 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onNavigate, onBack }
       </div>
 
       <div className="space-y-6 sm:space-y-8">
+        {/* =================================================================== */}
+        {/* SECTION 0: जैन संप्रदाय / परंपरा (Tradition Preference) */}
+        {/* =================================================================== */}
+        <div className="space-y-3">
+          <div className="flex items-center gap-2 px-1">
+            <Sliders className="w-4 h-4 text-amber-600 dark:text-amber-400" />
+            <h2 className="settings-section-title text-sm sm:text-base font-notoserif font-bold text-stone-900 dark:text-white uppercase tracking-wider">
+              संप्रदाय एवं परंपरा (Tradition Preference)
+            </h2>
+          </div>
+
+          <GlassCard className="settings-group-card p-4 sm:p-6 rounded-2xl sm:rounded-3xl border-stone-200 dark:border-white/10">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <h3 className="text-sm font-gotu font-bold text-stone-900 dark:text-white">
+                  दिगम्बर या श्वेताम्बर सामग्री चुनें
+                </h3>
+                <p className="text-xs text-stone-700 dark:text-slate-300 mt-1">
+                  चयनित परंपरा के अनुसार शास्त्र, स्तोत्र, पूजा, पर्व एवं खोज परिणाम फ़िल्टर होंगे।
+                </p>
+              </div>
+              <TraditionSwitcher className="self-start sm:self-center shrink-0" />
+            </div>
+          </GlassCard>
+        </div>
+
         {/* =================================================================== */}
         {/* SECTION 1: दृश्य एवं फ़ॉन्ट (Appearance & Typography) */}
         {/* =================================================================== */}

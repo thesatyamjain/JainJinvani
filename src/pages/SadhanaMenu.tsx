@@ -5,6 +5,8 @@ import { HorizontalScrollContainer } from '../components/layout/HorizontalScroll
 import { triggerHaptic } from '../utils/pwaManager';
 import { getJainDate, getFestival } from '../lib/panchang';
 import { getDailyNiyamaState, getJapMalaState } from '../lib/storage';
+import { TraditionSwitcher } from '../components/features/TraditionSwitcher';
+import { useTradition } from '../hooks/useTradition';
 import {
   Flame,
   Music,
@@ -376,6 +378,7 @@ const CategoryDivider = ({
 
 
 export const SadhanaMenu = ({ onNavigate }: SadhanaMenuProps) => {
+  const { tradition } = useTradition();
   // Live Jain Panchang & Festival Details
   const todayDate = useMemo(() => new Date(), []);
   const jainDate = useMemo(() => getJainDate(todayDate), [todayDate]);
@@ -406,9 +409,9 @@ export const SadhanaMenu = ({ onNavigate }: SadhanaMenuProps) => {
       onNavigate('niyam');
     } else if (item.id === 'pratikraman') {
       onNavigate('viewer', {
-        id: 'alochana-path',
-        title: 'आलोचना पाठ एवं प्रतिक्रमण',
-        type: 'path',
+        id: tradition === 'shwetambar' ? 'pratikraman-vidhi' : 'alochana-path',
+        title: tradition === 'shwetambar' ? 'प्रतिक्रमण एवं मिच्छामि दुक्कड़ं' : 'आलोचना पाठ एवं प्रतिक्रमण',
+        type: tradition === 'shwetambar' ? 'puja' : 'path',
         source: 'sadhana',
         previousPage: 'sadhana',
       });
@@ -450,21 +453,24 @@ export const SadhanaMenu = ({ onNavigate }: SadhanaMenuProps) => {
         </div>
 
         <div className="relative z-10 w-full">
-          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 mb-2 sm:mb-2.5">
-            <div className="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full bg-amber-500/25 border border-amber-400/40 text-amber-100 text-[10px] sm:text-xs font-semibold backdrop-blur-md shadow-sm">
-              <BookOpen className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-amber-300" />
-              <span className="uppercase tracking-[0.15em] sm:tracking-[0.2em] font-cinzel font-bold">जय जिनेन्द्र • Daily Sadhana</span>
-            </div>
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-2 sm:mb-2.5">
+            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+              <div className="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full bg-amber-500/25 border border-amber-400/40 text-amber-100 text-[10px] sm:text-xs font-semibold backdrop-blur-md shadow-sm">
+                <BookOpen className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-amber-300" />
+                <span className="uppercase tracking-[0.15em] sm:tracking-[0.2em] font-cinzel font-bold">जय जिनेन्द्र • Daily Sadhana</span>
+              </div>
 
-            {/* Live Tithi Badge */}
-            <div className="sadhana-tithi-badge inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full bg-slate-900/90 border border-amber-400/30 text-amber-100 text-[10px] sm:text-xs backdrop-blur-md font-gotu font-medium shadow-sm">
-              <Sun className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-amber-400" />
-              <span>
-                {jainDate.jainMonth} {jainDate.pakshaLabel} {jainDate.tithiLabel}
-              </span>
-              <span className="text-amber-400 hidden sm:inline">•</span>
-              <span className="text-amber-200 hidden sm:inline">वीर संवत् {jainDate.vnsYear}</span>
+              {/* Live Tithi Badge */}
+              <div className="sadhana-tithi-badge inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full bg-slate-900/90 border border-amber-400/30 text-amber-100 text-[10px] sm:text-xs backdrop-blur-md font-gotu font-medium shadow-sm">
+                <Sun className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-amber-400" />
+                <span>
+                  {jainDate.jainMonth} {jainDate.pakshaLabel} {jainDate.tithiLabel}
+                </span>
+                <span className="text-amber-400 hidden sm:inline">•</span>
+                <span className="text-amber-200 hidden sm:inline">वीर संवत् {jainDate.vnsYear}</span>
+              </div>
             </div>
+            <TraditionSwitcher compact />
           </div>
 
           <h1 className="text-xl sm:text-3xl md:text-5xl lg:text-6xl font-notoserif font-bold text-white mb-1.5 sm:mb-2 leading-tight tracking-tight drop-shadow-md">

@@ -705,5 +705,17 @@ export const contentManifest: Record<string, string> = {
   "vrati-ke-bhojan-ke-antaray-shravak": "vrat",
   "yashastilaka-champu": "shastra",
   "ye-dharam-hai-aatam-gyani-ka": "bhajan",
-  "yogasara-prabhrita": "shastra"
+  "yogasara-prabhrita": "shastra",
+  "shantinath-laghu-shanti-stotra": "stotra",
+  "tijayapahutta-stotra": "stotra",
+  "nav-smaran-sangrah": "stotra",
+  "kalpa-sutra": "shastra",
+  "uttaradhyayan-sutra": "shastra",
+  "dashavaikalik-sutra": "shastra",
+  "snatra-puja": "puja",
+  "navpad-oli-puja": "puja",
+  "pratikraman-vidhi": "puja",
+  "navkarshi-pachkhan": "puja",
+  "paryushan-mahaparva": "parva",
+  "mangal-divo-aarti": "arti"
 };

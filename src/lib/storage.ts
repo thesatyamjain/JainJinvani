@@ -1,4 +1,4 @@
-import { Favorite, ReadingProgress, UserSettings, RecentReadItem, DailyNiyamaState, JapMalaState } from '../types';
+import type { Favorite, ReadingProgress, UserSettings, RecentReadItem, DailyNiyamaState, JapMalaState, JainTradition } from '../types';
 
 // LocalStorage utility functions for Jain Jinvani
 
@@ -75,6 +75,7 @@ export const getSettings = (): UserSettings => {
                     ? parsed.manuscriptShade
                     : 'tadpatra',
                 dockTheme: (parsed.dockTheme === 'classic' || parsed.dockTheme === 'crystal' || parsed.dockTheme === 'gilded' || parsed.dockTheme === 'frosted') ? parsed.dockTheme : 'frosted',
+                tradition: (parsed.tradition === 'digambar' || parsed.tradition === 'shwetambar' || parsed.tradition === 'all') ? parsed.tradition : 'all',
                 hapticFeedback: parsed.hapticFeedback !== undefined ? Boolean(parsed.hapticFeedback) : true,
                 showTithiTimings: parsed.showTithiTimings !== undefined ? Boolean(parsed.showTithiTimings) : true,
                 sunsetReminder: Boolean(parsed.sunsetReminder),
@@ -89,10 +90,47 @@ export const getSettings = (): UserSettings => {
         backgroundTheme: 'manuscript',
         manuscriptShade: 'tadpatra',
         dockTheme: 'frosted',
+        tradition: 'all',
         hapticFeedback: true,
         showTithiTimings: true,
         sunsetReminder: false,
     };
+};
+
+const DIGAMBAR_PATTERNS = /दशलक्षण|षोडशकारण|सोलहकारण|छह\s*ढाला|छहढाला|समयसार|प्रवचनसार|नियमसार|अष्टपाहुड़|रत्नकरण्ड|मोक्षमार्ग\s*प्रकाशक|गोम्मटसार|षट्खण्डागम|कषायपाहुड़|मूलाचार|आदिपुराण|उत्तरपुराण|सागार\s*धर्मामृत|अनगार\s*धर्मामृत|माघनंदी|अभिषेक\s*पाठ|शांतिधारा|विधान|दौलतराम|कुंदकुंद|टोडरमल|विद्यासागर|समयसागर|क्षमावाणी|१०५\s*व्रत/i;
+const COMMON_PATTERNS = /णमोकार|भक्तामर|कल्याणमंदिर|एकीभाव|तत्त्वार्थ|मेरी\s*भावना|बारह\s*भावना|अनेकांत|स्याद्वाद|पञ्च\s*परमेष्ठी|पंच\s*परमेष्ठी|सामायिक|आचारांग|चालीसा|तीर्थंकर|महावीर|आदिनाथ|पार्श्वनाथ|शांतिनाथ|नेमिनाथ|ऋषभदेव|बाहुबली|तत्त्व|भूगोल|त्रिलोक|अधोलोक|मध्यलोक|ऊर्ध्वलोक|णमोकार/i;
+
+export const resolveItemTradition = (item: {
+    id?: string;
+    title?: string;
+    category?: string;
+    subCategory?: string;
+    description?: string;
+    author?: string;
+    tradition?: 'digambar' | 'shwetambar' | 'common';
+}): 'digambar' | 'shwetambar' | 'common' => {
+    if (item.tradition === 'digambar' || item.tradition === 'shwetambar' || item.tradition === 'common') {
+        return item.tradition;
+    }
+    if (item.category === 'vidhan' || item.category === 'vrat') {
+        return 'digambar';
+    }
+    const text = `${item.id || ''} ${item.title || ''} ${item.description || ''} ${item.author || ''}`;
+    if (DIGAMBAR_PATTERNS.test(text)) return 'digambar';
+    if (COMMON_PATTERNS.test(text) || item.category === 'tirthankar' || item.category === 'tattva' || item.category === 'philosophy' || item.category === 'bhugol' || item.category === 'balsanskar') {
+        return 'common';
+    }
+    return 'digambar';
+};
+
+export const matchesTradition = (
+    item: Parameters<typeof resolveItemTradition>[0],
+    selected: JainTradition = 'all'
+): boolean => {
+    if (selected === 'all') return true;
+    const resolved = resolveItemTradition(item);
+    if (resolved === 'common') return true;
+    return resolved === selected;
 };
 
 // Data Backup & Restore (Jinvani Export/Import)

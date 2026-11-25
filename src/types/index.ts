@@ -12,6 +12,7 @@ export interface ReadingProgress {
 }
 
 export type ManuscriptShade = 'tadpatra' | 'bhojpatra' | 'swarna' | 'puratan' | 'tamrapatra' | 'khadi';
+export type JainTradition = 'all' | 'digambar' | 'shwetambar';
 
 export interface UserSettings {
     fontSize: 'small' | 'medium' | 'large' | 'xl';
@@ -21,6 +22,7 @@ export interface UserSettings {
     backgroundTheme: 'sanctum' | 'cosmic' | 'manuscript';
     manuscriptShade?: ManuscriptShade;
     dockTheme?: 'frosted' | 'crystal' | 'gilded' | 'classic';
+    tradition?: JainTradition;
     hapticFeedback?: boolean;
     showTithiTimings?: boolean;
     sunsetReminder?: boolean;

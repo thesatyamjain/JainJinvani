@@ -26,7 +26,10 @@ import { contentInventory, ContentItem, subCategoryMap, SubCategoryDef } from '.
 import { matchSearchQuery } from '../utils/searchHelper';
 import { updateCategorySeo } from '../utils/seoHelper';
 import { preloadContent } from '../lib/bridge';
+import { matchesTradition, resolveItemTradition } from '../lib/storage';
 import { triggerHaptic } from '../utils/pwaManager';
+import { TraditionSwitcher, TraditionBadge } from '../components/features/TraditionSwitcher';
+import { useTradition } from '../hooks/useTradition';
 
 interface CategoryListingProps {
   categoryId: string;
@@ -322,7 +325,12 @@ export const CategoryListing = ({
     updateCategorySeo(categoryId, catTitle);
   }, [initialSubCategory, categoryId]);
 
-  const items: ContentItem[] = contentInventory[categoryId] || [];
+  const { tradition } = useTradition();
+  const rawItems: ContentItem[] = contentInventory[categoryId] || [];
+  const items: ContentItem[] = useMemo(
+    () => rawItems.filter((item) => matchesTradition(item, tradition)),
+    [rawItems, tradition]
+  );
   const meta = categoryTitles[categoryId] || { title: 'रचना सूची', sub: 'जिनवाणी संग्रह' };
   const subCategories: SubCategoryDef[] = subCategoryMap[categoryId] || [];
 
@@ -398,17 +406,18 @@ export const CategoryListing = ({
         <div>
           {/* Top Badges Row */}
           <div className="flex items-center justify-between gap-1.5 mb-2 sm:mb-2.5">
-            {item.badge ? (
-              <span className="category-item-badge text-[9px] sm:text-[10px] font-gotu px-2 py-0.5 rounded-md bg-amber-500/15 border border-amber-400/30 text-amber-300 font-medium truncate max-w-[110px] sm:max-w-[170px]">
-                {item.badge}
-              </span>
-            ) : item.author ? (
-              <span className="category-item-author text-[9px] sm:text-[10px] font-gotu px-1.5 py-0.5 rounded-md bg-white/5 border border-white/10 text-slate-300 truncate max-w-[110px] sm:max-w-[170px]">
-                {item.author}
-              </span>
-            ) : (
-              <span />
-            )}
+            <div className="flex items-center gap-1.5 min-w-0">
+              {item.badge ? (
+                <span className="category-item-badge text-[9px] sm:text-[10px] font-gotu px-2 py-0.5 rounded-md bg-amber-500/15 border border-amber-400/30 text-amber-300 font-medium truncate max-w-[110px] sm:max-w-[170px]">
+                  {item.badge}
+                </span>
+              ) : item.author ? (
+                <span className="category-item-author text-[9px] sm:text-[10px] font-gotu px-1.5 py-0.5 rounded-md bg-white/5 border border-white/10 text-slate-300 truncate max-w-[110px] sm:max-w-[170px]">
+                  {item.author}
+                </span>
+              ) : null}
+              {tradition === 'all' && <TraditionBadge tradition={resolveItemTradition(item)} />}
+            </div>
 
             <span className="category-item-index text-[9px] sm:text-[10px] font-mono px-1.5 py-0.5 rounded-md bg-white/5 border border-white/10 text-amber-300/80 shrink-0">
               #{idx + 1 < 10 ? `0${idx + 1}` : idx + 1}
@@ -560,9 +569,10 @@ export const CategoryListing = ({
           </div>
         </div>
 
-        {/* Search & View Mode Switcher */}
-        <div className="flex items-center gap-3 w-full md:w-auto">
-          <div className="relative flex-1 md:w-80">
+        {/* Search, Tradition Filter & View Mode Switcher */}
+        <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 w-full md:w-auto">
+          <TraditionSwitcher compact className="shrink-0" />
+          <div className="relative flex-1 min-w-[190px] md:w-72">
             <Search className="category-search-icon absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
             <input
               type="text"

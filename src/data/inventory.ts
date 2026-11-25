@@ -5,6 +5,7 @@ export interface ContentItem {
   title: string;
   category: string;
   subCategory?: string;
+  tradition?: 'digambar' | 'shwetambar' | 'common';
   order?: number;
   description?: string;
   badge?: string;
@@ -320,6 +321,15 @@ export const subCategoryMap: Record<string, SubCategoryDef[]> = {
 
 export const contentInventory: Record<string, ContentItem[]> = {
   aarti: [
+  {
+    "id": "mangal-divo-aarti",
+    "title": "मंगल दिवो एवं जय जय आरती (Mangal Divo)",
+    "category": "aarti",
+    "subCategory": "mangal-deepak",
+    "tradition": "shwetambar",
+    "description": "श्वेतांबर परंपरा की प्रसिद्ध संध्या आरती एवं मंगल दीपक स्तवन",
+    "badge": "श्वेतांबर आरती"
+  },
   {
     "id": "jain-aarti",
     "title": "जैन मंगल आरती",
@@ -1106,6 +1116,43 @@ export const contentInventory: Record<string, ContentItem[]> = {
   }
 ],
   puja: [
+  {
+    "id": "snatra-puja",
+    "title": "श्री स्नात्र पूजा एवं अष्टप्रकारी पूजा",
+    "category": "puja",
+    "subCategory": "nitya-niyam",
+    "tradition": "shwetambar",
+    "description": "श्री देवचंद्र जी विरचित श्वेतांबर परंपरा की जन्म-कल्याणक अभिषेक व अष्टप्रकारी देवपूजा",
+    "badge": "स्नात्र पूजा",
+    "author": "श्री देवचंद्र जी"
+  },
+  {
+    "id": "navpad-oli-puja",
+    "title": "श्री नवपद ओली एवं सिद्धचक्र आराधना",
+    "category": "puja",
+    "subCategory": "siddha-puja",
+    "tradition": "shwetambar",
+    "description": "अरिहंत, सिद्ध, आचार्य, उपाध्याय, साधु, दर्शन, ज्ञान, चारित्र व तप—नवपद आराधना",
+    "badge": "नवपद आराधना"
+  },
+  {
+    "id": "pratikraman-vidhi",
+    "title": "प्रतिक्रमण विधि एवं मिच्छामि दुक्कड़ं",
+    "category": "puja",
+    "subCategory": "nitya-niyam",
+    "tradition": "shwetambar",
+    "description": "दैवसिक, पाक्षिक एवं संवत्सरी प्रतिक्रमण विधि, खमासमण व क्षमापना सूत्र",
+    "badge": "प्रतिक्रमण"
+  },
+  {
+    "id": "navkarshi-pachkhan",
+    "title": "नवकारशी व विविध पच्चक्खाण (Pachkhan)",
+    "category": "puja",
+    "subCategory": "parva-vrat",
+    "tradition": "shwetambar",
+    "description": "नवकारशी, पोरशी, एकासना, आयंबिल एवं तिविहार-चौविहार पच्चक्खाण सूत्र",
+    "badge": "पच्चक्खाण"
+  },
   {
     "id": "abhishek-vidhi",
     "title": "जैन अभिषेक विधि",
@@ -3137,9 +3184,49 @@ export const contentInventory: Record<string, ContentItem[]> = {
     "title": "भक्तामर स्तोत्र (संस्कृत व हिन्दी)",
     "category": "stotra",
     "subCategory": "pradhan-stotra",
+    "tradition": "common",
     "description": "आचार्य मानतुंग विरचित ४८ पद्य महास्तोत्र (मूल संस्कृत एवं भावार्थ)",
     "author": "आचार्य मानतुंग स्वामी",
     "badge": "प्रधान स्तोत्र"
+  },
+  {
+    "id": "uvasaggaharam-stotra",
+    "title": "उवसग्गहरं स्तोत्र (Uvasaggaharam)",
+    "category": "stotra",
+    "subCategory": "pradhan-stotra",
+    "tradition": "shwetambar",
+    "description": "आचार्य भद्रबाहु स्वामी विरचित प्राचीन प्राकृत स्तोत्र (५ गाथाएँ व भावार्थ)",
+    "author": "आचार्य भद्रबाहु स्वामी",
+    "badge": "नव स्मरण"
+  },
+  {
+    "id": "nav-smaran-sangrah",
+    "title": "नव स्मरण संग्रह (Nav Smaran)",
+    "category": "stotra",
+    "subCategory": "pradhan-stotra",
+    "tradition": "shwetambar",
+    "description": "नवकार, उवसग्गहरं, शांति, तिजयपहुत्त, नमिऊण, अजितशांति, भक्तामर, कल्याणमंदिर व बृहत् शांति",
+    "badge": "नव स्मरण"
+  },
+  {
+    "id": "shantinath-laghu-shanti-stotra",
+    "title": "लघु शांति स्तोत्र (Laghu Shanti)",
+    "category": "stotra",
+    "subCategory": "pradhan-stotra",
+    "tradition": "shwetambar",
+    "description": "श्रीमानदेव सूरि विरचित श्वेतांबर परंपरा का सर्व-शांतिदायक स्तोत्र",
+    "author": "श्रीमानदेव सूरि",
+    "badge": "शांति स्तोत्र"
+  },
+  {
+    "id": "tijayapahutta-stotra",
+    "title": "तिजयपहुत्त स्तोत्र (Tijayapahutta)",
+    "category": "stotra",
+    "subCategory": "pradhan-stotra",
+    "tradition": "shwetambar",
+    "description": "तीनों लोक के रक्षक जिनेंद्र देव की प्राचीन प्राकृत वंदना",
+    "author": "श्री मानतुंगाचार्य",
+    "badge": "नव स्मरण"
   },
   {
     "id": "bhaktamar-hindi-hemraj",
@@ -3248,15 +3335,6 @@ export const contentInventory: Record<string, ContentItem[]> = {
     "subCategory": "shanti-raksha",
     "description": "सर्व विघ्न-निवारक एवं ऋद्धि-सिद्धि प्रदायक संस्कृत महास्तोत्र",
     "badge": "संस्कृत"
-  },
-  {
-    "id": "uvasaggaharam-stotra",
-    "title": "उवसग्गहरं स्तोत्र (प्राकृत)",
-    "category": "stotra",
-    "subCategory": "shanti-raksha",
-    "description": "आचार्य भद्रबाहु विरचित सर्व उपसर्ग व संकट निवारक स्तोत्र",
-    "author": "आचार्य भद्रबाहु",
-    "badge": "प्राकृत"
   },
   {
     "id": "upasargahar-stotra",
@@ -3825,6 +3903,36 @@ export const contentInventory: Record<string, ContentItem[]> = {
 ],
   granthas: [
   {
+    "id": "kalpa-sutra",
+    "title": "श्री कल्पसूत्र (Kalpa Sutra)",
+    "category": "granthas",
+    "subCategory": "prathamanuyoga",
+    "tradition": "shwetambar",
+    "author": "आचार्य भद्रबाहु स्वामी",
+    "description": "श्वेतांबर आगम — २४ तीर्थंकरों के चरित्र, स्थविरावली एवं पर्युषण पर्व का पावन ग्रंथ",
+    "badge": "आगम ग्रंथ"
+  },
+  {
+    "id": "uttaradhyayan-sutra",
+    "title": "श्री उत्तराध्ययन सूत्र (Uttaradhyayana)",
+    "category": "granthas",
+    "subCategory": "charananuyoga",
+    "tradition": "shwetambar",
+    "author": "गणधर एवं स्थविर परंपरा",
+    "description": "भगवान महावीर स्वामी की अंतिम ३६ दिव्य देशनाएँ — विनय, अप्रमाद व संयम",
+    "badge": "मूल सूत्र"
+  },
+  {
+    "id": "dashavaikalik-sutra",
+    "title": "श्री दशवैकालिक सूत्र (Dashavaikalika)",
+    "category": "granthas",
+    "subCategory": "charananuyoga",
+    "tradition": "shwetambar",
+    "author": "आर्य शय्यंभव स्वामी",
+    "description": "अहिंसा, संयम व तप का उद्घोष करने वाला मूल श्वेतांबर आगम सूत्र",
+    "badge": "मूल सूत्र"
+  },
+  {
     "id": "samaysar-natak",
     "title": "समयसार नाटक (Samaysar Natak)",
     "category": "granthas",
@@ -4218,7 +4326,16 @@ export const contentInventory: Record<string, ContentItem[]> = {
     "id": "das-lakshan",
     "title": "दशलक्षण महापर्व",
     "category": "parva",
+    "tradition": "digambar",
     "description": "भाद्रपद शुक्ल पंचमी से चतुर्दशी - आत्मा के १० उत्तम धर्मों का महापर्व"
+  },
+  {
+    "id": "paryushan-mahaparva",
+    "title": "पर्युषण महापर्व एवं संवत्सरी",
+    "category": "parva",
+    "tradition": "shwetambar",
+    "description": "श्वेतांबर परंपरा का ८ दिवसीय पर्वाधिराज — अमारि प्रवर्तन, कल्पसूत्र वाचन एवं मिच्छामि दुक्कड़ं",
+    "badge": "पर्वाधिराज"
   },
   {
     "id": "ashtanhika",

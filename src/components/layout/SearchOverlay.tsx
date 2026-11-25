@@ -22,8 +22,9 @@ import {
   getHighlightedSegments,
   SearchResultItem,
 } from '../../utils/searchHelper';
-import { getRecentReads } from '../../lib/storage';
+import { getRecentReads, matchesTradition } from '../../lib/storage';
 import { preloadContent } from '../../lib/bridge';
+import { useTradition } from '../../hooks/useTradition';
 import { TiltCard } from './TiltCard';
 import { HorizontalScrollContainer } from './HorizontalScrollContainer';
 import { useDebounce } from '../../hooks/useDebounce';
@@ -236,8 +237,14 @@ export const SearchOverlay = ({
     setSelectedIndex(0);
   }, [debouncedQuery, activeCategory]);
 
-  // Fast Inverted Index Search Engine (Indexed once across all inventory items)
-  const searchEngine = useMemo(() => new GlobalSearchProtocol(allItems), [allItems]);
+  const { tradition } = useTradition();
+
+  // Fast Inverted Index Search Engine (Indexed per active tradition across inventory items)
+  const traditionItems = useMemo(
+    () => allItems.filter((item) => matchesTradition(item, tradition)),
+    [allItems, tradition]
+  );
+  const searchEngine = useMemo(() => new GlobalSearchProtocol(traditionItems), [traditionItems]);
 
   // Global search across all categories (returns counts, snippets, timing, and Did-You-Mean)
   const allCategoryResults = useMemo(() => {
