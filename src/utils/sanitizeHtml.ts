@@ -16,7 +16,7 @@ const ALLOWED_ATTRIBUTES = new Set([
 ]);
 
 const isSafeUrl = (value: string) => {
-  const url = value.trim();
+  const url = value.replace(/[\u0000-\u0020]+/g, '').trim();
   return (
     url.startsWith('#') ||
     url.startsWith('/') ||
@@ -32,11 +32,12 @@ export function sanitizeHtml(html: string): string {
   const documentFragment = new DOMParser().parseFromString(html, 'text/html');
 
   for (const element of Array.from(documentFragment.body.querySelectorAll('*'))) {
+    if (!element.isConnected) continue;
     const tagName = element.tagName.toLowerCase();
     if (!ALLOWED_TAGS.has(tagName)) {
       // Keep text from unsupported formatting tags, but discard executable or
       // embedded nodes such as script, iframe, object, and svg entirely.
-      if (['script', 'style', 'iframe', 'object', 'embed', 'svg', 'math'].includes(tagName)) {
+      if (['script', 'style', 'iframe', 'object', 'embed', 'svg', 'math', 'noscript', 'template', 'noembed', 'noframes', 'textarea', 'xmp', 'form', 'input', 'button', 'meta', 'link', 'base'].includes(tagName)) {
         element.remove();
       } else {
         element.replaceWith(...Array.from(element.childNodes));
